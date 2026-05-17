@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <script>
+    (function() {
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+      
+       document.addEventListener('keydown', function(e) {
+            const key = e.key.toLowerCase();
+            if ((e.ctrlKey && (key === 'u' || key === 's' || key === 'c' || key === 'i' || key === 'j')) ||
+                (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+                e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        let devtoolsTriggered = false;
+        setInterval(function() {
+            if (devtoolsTriggered) return;
+            const before = new Date();
+            debugger; 
+            const after = new Date();
+            if (after - before > 100) { 
+                devtoolsTriggered = true;
+                document.body.innerHTML = '<div style="text-align:center; padding:50px; font-family:sans-serif;"><h1 style="color:#042C53;">⚠️ Acceso no autorizado</h1><p>El uso de herramientas de desarrollo no está permitido en este recurso institucional.</p><p style="font-size:14px; margin-top:30px;">🔒 COBAED · Dirección Académica</p></div>';
+            }
+        }, 2000);
+        
+        const style = document.createElement('style');
+        style.textContent = `body { user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }`;
+        document.head.appendChild(style);
+    })();
+    </script>
+
+
+    <meta charset="UTF-8">
+    <title>Modelo para Alumnos: Prevención del Abandono Escolar por Ansiedad</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 12mm;
+            background-color: #ffffff;
+            @bottom-right {
+                content: "Página " counter(page) " de " counter(pages);
+                font-family: 'Segoe UI', Arial, sans-serif;
+                font-size: 8pt;
+                color: #718096;
+            }
+            @bottom-left {
+                content: "Modelo MML - Prevención de Abandono Escolar";
+                font-family: 'Segoe UI', Arial, sans-serif;
+                font-size: 8pt;
+                color: #718096;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #2d3748;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        /* Header / Banner Principal */
+        .main-header {
+            margin: -15mm -12mm 20px -12mm;
+            padding: 25px 15mm;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: #ffffff;
+        }
+
+        .main-header h1 {
+            font-size: 20pt;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .main-header .subtitle {
+            font-size: 12pt;
+            color: #bfdbfe;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        /* Contenedores de Secciones */
+        .section-container {
+            margin-bottom: 22px;
+            page-break-inside: auto;
+        }
+
+        .section-title {
+            font-size: 13pt;
+            color: #1e3a8a;
+            border-left: 5px solid #3b82f6;
+            padding-left: 10px;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            page-break-after: avoid;
+        }
+
+        /* Cajas de Información Especiales */
+        .info-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 15px;
+        }
+
+        .problem-definition h3 {
+            margin-top: 0;
+            color: #1e40af;
+            font-size: 11pt;
+            margin-bottom: 8px;
+        }
+
+        /* Listas Estilizadas */
+        .grid-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .grid-list li {
+            margin-bottom: 5px;
+        }
+
+        .grid-list strong {
+            color: #1e3a8a;
+        }
+
+        /* Diagramas de Árbol (Tablas Estructuradas para Evitar Errores de Renderizado) */
+        .tree-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .tree-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+
+        .tree-node {
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 9pt;
+            font-weight: 500;
+            color: #334155;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .tree-node.main-node {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            color: #1e3a8a;
+            font-weight: 600;
+            font-size: 10pt;
+        }
+
+        .tree-node.direct-node {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .tree-node.root-node {
+            background-color: #fef2f2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .tree-node.goal-node {
+            background-color: #f0fdf4;
+            border-color: #4ade80;
+            color: #166534;
+        }
+
+        .tree-arrow {
+            text-align: center;
+            font-size: 14pt;
+            color: #94a3b8;
+            line-height: 1;
+            padding: 4px 0;
+        }
+
+        /* Tablas de Datos Estilizadas */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: 9.5pt;
+            page-break-inside: auto;
+        }
+
+        .data-table tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        .data-table th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+            padding: 8px 10px;
+            border: 1px solid #1e3a8a;
+        }
+
+        .data-table td {
+            padding: 7px 10px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Resaltados de Selección */
+        .selected-badge {
+            background-color: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 10px 12px;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .selected-badge strong {
+            color: #1e40af;
+        }
+
+        /* Cuadro de Criterios y Citas */
+        .cremaa-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .cremaa-box h4 {
+            margin: 0 0 6px 0;
+            color: #166534;
+            font-size: 10pt;
+        }
+
+        .quote-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #64748b;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #475569;
+            font-size: 10.5pt;
+        }
+
+        /* Sección de Conclusión y Uso Didáctico */
+        .footer-section {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+            page-break-inside: avoid;
+        }
+
+        .footer-section h3 {
+            margin-top: 0;
+            color: #334155;
+            font-size: 11pt;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 8pt;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #64748b;
+            border-radius: 3px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .badge-mml { background-color: #3b82f6; }
+        .badge-mir { background-color: #10b981; }
+        .badge-proc { background-color: #8b5cf6; }
+
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="main-header">
+        <h1>Prevención del Abandono Escolar por Ansiedad en Adolescentes</h1>
+        <div class="subtitle">Modelo de Intervención Educativa Basado en la Metodología del Marco Lógico (MML) y Gestión por Procesos</div>
+    </header>
+
+    <!-- PASO 1 -->
+    <section class="section-container">
+        <h2 class="section-title">Paso 1: Definición del Problema Central <span class="badge badge-mml">MML pág. 7</span></h2>
+        <div class="info-card problem-definition">
+            <h3>Problema Central Detectado</h3>
+            <p style="margin: 0 0 12px 0; font-size: 10.5pt; font-weight: 500; color: #1e293b;">
+                "Alta tasa de abandono escolar en adolescentes de 13 a 16 años de una secundaria pública, asociada a síntomas de ansiedad no atendidos."
+            </p>
+            <h3>Caracterización de la Población Objetivo</h3>
+            <ul class="grid-list">
+                <li><strong>Rango de edad:</strong> Estudiantes de secundaria de 13 a 16 años, de ambos sexos.</li>
+                <li><strong>Criterio de asistencia:</strong> Al menos 3 faltas injustificadas registradas en el último mes.</li>
+                <li><strong>Criterio clínico:</strong> Puntaje igual o mayor a 7 (≥ 7) en el Cuestionario de Trastornos de Ansiedad Infantil (SCARED).</li>
+                <li><strong>Contexto geográfico:</strong> Institución educativa ubicada en una zona con alto índice de marginación en Durango.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="section-container">
+        <h2 class="section-title">Paso 2: Árbol del Problema <span class="badge badge-mml">MML pág. 6 y 8</span></h2>
+        <div class="tree-container">
+            <table class="tree-table">
+                <tr>
+                    <td colspan="7">
+                        <div class="tree-node main-node" style="max-width: 50%; margin: 0 auto;">
+                            <strong>EFECTO FINAL</strong><br>Alta tasa de abandono escolar
+                        </div>
+                    </td>
+                </tr>
+                <tr><td colspan="7"><div class="tree-arrow">↑</div></td></tr>
+                <tr>
+                    <td colspan="2" style="width: 28%;">
+                        <div class="tree-node direct-node"><strong>Efecto Directo</strong><br>Bajo rendimiento académico</div>
+                    </td>
+                    <td style="width: 8%;"></td>
+                    <td style="width: 28%;">
+                        <div class="tree-node direct-node"><strong>Efecto Directo</strong><br>Aislamiento social</div>
+                    </td>
+                    <td style="width: 8%;"></td>
+                    <td colspan="2" style="width: 28%;">
+                        <div class="tree-node direct-node"><strong>Efecto Directo</strong><br>Falta de interés escolar</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"><div class="tree-arrow">↑</div></td>
+                    <td></td>
+                    <td><div class="tree-arrow">↑</div></td>
+                    <td></td>
+                    <td colspan="2"><div class="tree-arrow">↑</div></td>
+                </tr>
+                <tr>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px;">Miedo a exponer en clase</div></td>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px;">Evitación de tareas difíciles</div></td>
+                    <td></td>
+                    <td><div class="tree-node" style="font-size: 8pt; padding: 4px;">Baja autoeficacia y falta de redes</div></td>
+                    <td></td>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px;">Síntomas físicos (dolor panza/temblor)</div></td>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px;">Falta de detección temprana</div></td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 10px;">
+                <span style="font-weight: 600; color: #1e3a8a; font-size: 9.5pt;">Causas Directas Agrupadas en Raíces:</span>
+                <ul class="grid-list" style="margin-top: 5px; font-size: 9pt;">
+                    <li><strong>Factores psicológicos individuales:</strong> Miedo a exponerse, conductas de evitación, baja percepción de autoeficacia.</li>
+                    <li><strong>Factores familiares y sociales:</strong> Debilidad en las redes de apoyo familiar y dinámicas de aislamiento social.</li>
+                    <li><strong>Factores institucionales:</strong> Ausencia de protocolos de detección temprana por parte del equipo de psicología escolar.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="section-container" style="page-break-before: always;">
+        <h2 class="section-title">Paso 3: Árbol de Objetivos <span class="badge badge-mml">MML pág. 4</span></h2>
+        <div class="tree-container">
+            <table class="tree-table">
+                <tr>
+                    <td colspan="7">
+                        <div class="tree-node goal-node" style="max-width: 50%; margin: 0 auto;">
+                            <strong>FIN (Situación Deseada)</strong><br>Baja tasa de abandono escolar
+                        </div>
+                    </td>
+                </tr>
+                <tr><td colspan="7"><div class="tree-arrow">↓</div></td></tr>
+                <tr>
+                    <td colspan="2" style="width: 28%;">
+                        <div class="tree-node direct-node" style="background-color: #f0fdf4; border-color: #86efac;">Alto rendimiento académico</div>
+                    </td>
+                    <td style="width: 8%;"></td>
+                    <td style="width: 28%;">
+                        <div class="tree-node direct-node" style="background-color: #f0fdf4; border-color: #86efac;">Integración social exitosa</div>
+                    </td>
+                    <td style="width: 8%;"></td>
+                    <td colspan="2" style="width: 28%;">
+                        <div class="tree-node direct-node" style="background-color: #f0fdf4; border-color: #86efac;">Alto interés escolar por aprender</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"><div class="tree-arrow">↓</div></td>
+                    <td></td>
+                    <td><div class="tree-arrow">↓</div></td>
+                    <td></td>
+                    <td colspan="2"><div class="tree-arrow">↓</div></td>
+                </tr>
+                <tr>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px; border-color: #86efac;">Seguridad para exponerse</div></td>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px; border-color: #86efac;">Realiza tareas complejas</div></td>
+                    <td></td>
+                    <td><div class="tree-node" style="font-size: 8pt; padding: 4px; border-color: #86efac;">Alta autoeficacia y redes de apoyo</div></td>
+                    <td></td>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px; border-color: #86efac;">Síntomas de ansiedad reducidos</div></td>
+                    <td style="width: 14%;"><div class="tree-node" style="font-size: 8pt; padding: 4px; border-color: #86efac;">Detección temprana por psicólogo</div></td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- PASO 4 -->
+    <section class="section-container">
+        <h2 class="section-title">Paso 4: Selección de Alternativas <span class="badge badge-mml">MML pág. 12</span></h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Alternativa Evaluada</th>
+                    <th style="width: 25%;">Ventajas</th>
+                    <th style="width: 25%;">Desventajas</th>
+                    <th style="width: 20%;">Viabilidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>A) Taller de manejo de ansiedad para adolescentes</strong></td>
+                    <td>Bajo costo de implementación, alta evidencia científica de efectividad.</td>
+                    <td>Requiere la disposición de espacios dentro del tiempo escolar ordinario.</td>
+                    <td style="color: #16a34a; font-weight: 600;">ALTA</td>
+                </tr>
+                <tr>
+                    <td><strong>B) Capacitación a docentes para detectar ansiedad</strong></td>
+                    <td>Sostenible en el tiempo, genera capacidades instaladas en la institución.</td>
+                    <td>Menor precisión en el diagnóstico clínico individual de los casos.</td>
+                    <td style="color: #d97706; font-weight: 600;">MEDIA</td>
+                </tr>
+                <tr>
+                    <td><strong>C) Terapia individual para cada caso detectado</strong></td>
+                    <td>Extremadamente eficaz y personalizada para el alumno.</td>
+                    <td>Costo económico muy elevado y cobertura institucional limitada o baja.</td>
+                    <td style="color: #dc2626; font-weight: 600;">BAJA</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="selected-badge">
+            <strong>Estrategia Seleccionada:</strong> Alternativa combinada <strong>A + B</strong>. Consiste en la implementación de un taller grupal estructurado de manejo de la ansiedad (8 sesiones) articulado con una capacitación breve y focalizada a los docentes para agilizar los procesos de detección temprana.
+        </div>
+    </section>
+
+    <!-- PASO 5 -->
+    <section class="section-container" style="page-break-before: always;">
+        <h2 class="section-title">Paso 5: Estructura Analítica del Programa (EAP) <span class="badge badge-mml">MML pág. 15</span></h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Nivel de Objetivos</th>
+                    <th>Redacción de la Jerarquía de Objetivos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Fin</strong></td>
+                    <td>Contribuir a la reducción del abandono escolar en adolescentes de secundaria dentro del estado de Durango.</td>
+                </tr>
+                <tr>
+                    <td><strong>Propósito</strong></td>
+                    <td>Adolescentes de 13 a 16 años identificados con síntomas de ansiedad mantienen de forma activa su permanencia escolar durante todo el ciclo lectivo vigente.</td>
+                </tr>
+                <tr>
+                    <td><strong>Componentes<br><span style="font-weight: normal; font-size: 8.5pt; color: #64748b;">(Entregables)</span></strong></td>
+                    <td>
+                        <ol style="margin: 0; padding-left: 18px;">
+                            <li>Taller grupal de manejo de ansiedad plenamente implementado.</li>
+                            <li>Personal docente capacitado formalmente en la detección temprana de sintomatología de ansiedad.</li>
+                            <li>Padres de familia debidamente informados y concientizados sobre el apoyo emocional en el hogar.</li>
+                        </ol>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Actividades<br><span style="font-weight: normal; font-size: 8.5pt; color: #64748b;">(Por Componente)</span></strong></td>
+                    <td>
+                        <ul style="margin: 0; padding-left: 15px; list-style-type: square;">
+                            <li><strong>Asociadas al C1:</strong> Adaptar los manuales teóricos, realizar convocatorias estructuradas, impartir las 8 sesiones programadas y aplicar las evaluaciones psicométricas pre y post-intervención.</li>
+                            <li><strong>Asociadas al C2:</strong> Diseñar el contenido curricular del taller docente (duración 4 horas), ejecutar el plan de capacitación y emitir las certificaciones institucionales correspondientes.</li>
+                            <li><strong>Asociadas al C3:</strong> Organizar reuniones formativas presenciales, diseñar y distribuir trípticos informativos y coordinar un grupo de apoyo y seguimiento mediante WhatsApp.</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- PASO 6 -->
+    <section class="section-container">
+        <h2 class="section-title">Paso 6: Matriz de Indicadores para Resultados (MIR) <span class="badge badge-mir">MML pág. 15–22</span></h2>
+        <table class="data-table" style="font-size: 8.5pt;">
+            <thead>
+                <tr>
+                    <th style="width: 12%;">Nivel</th>
+                    <th style="width: 20%;">Resumen Narrativo</th>
+                    <th style="width: 18%;">Indicador</th>
+                    <th style="width: 22%;">Fórmula de Cálculo</th>
+                    <th style="width: 10%;">Frecuencia</th>
+                    <th style="width: 10%;">Dimensión</th>
+                    <th style="width: 8%;">Meta</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Fin</strong></td>
+                    <td>Contribuir a reducir el abandono escolar general.</td>
+                    <td>Tasa de abandono escolar institucional.</td>
+                    <td><code>(N° de bajas del ciclo / N° total de alumnos inscritos) × 100</code></td>
+                    <td>Semestral</td>
+                    <td>Eficacia</td>
+                    <td>Reducir del 15% al 8%</td>
+                </tr>
+                <tr>
+                    <td><strong>Propósito</strong></td>
+                    <td>Permanencia de alumnos con ansiedad en el programa.</td>
+                    <td>Tasa de permanencia en el programa.</td>
+                    <td><code>(N° de alumnos que terminan / N° de alumnos inscritos al taller) × 100</code></td>
+                    <td>Bimestral</td>
+                    <td>Eficacia</td>
+                    <td>≥ 85%</td>
+                </tr>
+                <tr>
+                    <td><strong>Comp. 1</strong></td>
+                    <td>Taller de ansiedad para alumnos implementado.</td>
+                    <td>Porcentaje de sesiones efectivamente impartidas.</td>
+                    <td><code>(Sesiones dictadas / 8 sesiones programadas) × 100</code></td>
+                    <td>Semanal</td>
+                    <td>Eficiencia</td>
+                    <td>100%</td>
+                </tr>
+                <tr>
+                    <td><strong>Comp. 2</strong></td>
+                    <td>Docentes de la institución capacitados.</td>
+                    <td>Porcentaje de docentes acreditados.</td>
+                    <td><code>(Docentes capacitados / Total de docentes de la escuela) × 100</code></td>
+                    <td>Trimestral</td>
+                    <td>Calidad</td>
+                    <td>≥ 90%</td>
+                </tr>
+                <tr>
+                    <td><strong>Comp. 3</strong></td>
+                    <td>Padres de familia informados y sensibilizados.</td>
+                    <td>Porcentaje de asistencia familiar.</td>
+                    <td><code>(Padres asistentes / Total de padres de alumnos en taller) × 100</code></td>
+                    <td>Semestral</td>
+                    <td>Cobertura</td>
+                    <td>≥ 70%</td>
+                </tr>
+                <tr>
+                    <td><strong>Act. 1</strong></td>
+                    <td>Adaptación técnico-pedagógica del manual de ansiedad.</td>
+                    <td>Manual de intervención validado formalmente.</td>
+                    <td>Criterio cualitativo: <code>Sí / No</code> (Sometido a cotejo técnico de expertos)</td>
+                    <td>Única</td>
+                    <td>Calidad</td>
+                    <td>Sí</td>
+                </tr>
+                <tr>
+                    <td><strong>Act. 2</strong></td>
+                    <td>Impartición del taller de formación docente.</td>
+                    <td>Horas efectivas de capacitación realizadas.</td>
+                    <td><code>(Horas impartidas / 4 horas planificadas) × 100</code></td>
+                    <td>Mensual</td>
+                    <td>Eficiencia</td>
+                    <td>100%</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="cremaa-box">
+            <h4>Análisis de Criterios CREMAA Aplicados <span style="font-weight: normal; font-size: 8.5pt; color: #15803d;">(MML pág. 20)</span></h4>
+            <table style="width: 100%; font-size: 8.5pt; border-collapse: collapse; margin-top: 5px;">
+                <tr>
+                    <td style="padding: 2px 5px; width: 33%;"><strong>Claro:</strong> Nombres comprensibles para toda la comunidad.</td>
+                    <td style="padding: 2px 5px; width: 33%;"><strong>Relevante:</strong> Mide aspectos críticos e importantes.</td>
+                    <td style="padding: 2px 5px; width: 33%;"><strong>Económico:</strong> Utiliza bases de datos escolares existentes.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 2px 5px;"><strong>Monitoreable:</strong> Verificable con listas de control diario.</td>
+                    <td style="padding: 2px 5px;"><strong>Adecuado:</strong> No recurre a variables indirectas o sesgadas.</td>
+                    <td style="padding: 2px 5px;"><strong>Aportación Marginal:</strong> Brinda datos nuevos sobre el bienestar emocional.</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- PASO 7 Y PASO 8 -->
+    <section class="section-container" style="page-break-before: always;">
+        <h2 class="section-title">Paso 7: Tabla de Metas y Medios de Verificación <span class="badge badge-mir">MML pág. 24</span></h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Indicador del Programa</th>
+                    <th style="width: 20%; text-align: center;">Línea Base (Año 0)</th>
+                    <th style="width: 20%; text-align: center;">Meta (Año 1)</th>
+                    <th style="width: 35%;">Medio de Verificación Oficial</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tasa de abandono escolar</strong></td>
+                    <td style="text-align: center;">15%</td>
+                    <td style="text-align: center; color: #16a34a; font-weight: 600;">≤ 8%</td>
+                    <td>Registros administrativos de control escolar e historial académico.</td>
+                </tr>
+                <tr>
+                    <td><strong>Permanencia activa en el taller</strong></td>
+                    <td style="text-align: center; color: #64748b;">No existía indicador</td>
+                    <td style="text-align: center; color: #16a34a; font-weight: 600;">85%</td>
+                    <td>Listas impresas de asistencia y bitácora del psicólogo a cargo.</td>
+                </tr>
+                <tr>
+                    <td><strong>Porcentaje de docentes capacitados</strong></td>
+                    <td style="text-align: center;">0%</td>
+                    <td style="text-align: center; color: #16a34a; font-weight: 600;">90%</td>
+                    <td>Constancias de participación firmadas por la dirección escolar.</td>
+                </tr>
+                <tr>
+                    <td><strong>Asistencia e información a padres</strong></td>
+                    <td style="text-align: center; color: #64748b;">No existía indicador</td>
+                    <td style="text-align: center; color: #16a34a; font-weight: 600;">70%</td>
+                    <td>Listas físicas de firmas recolectadas al final de la sesión informativa.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section-container">
+        <h2 class="section-title">Paso 8: Relación con la Gestión por Procesos <span class="badge badge-proc">GESTION_PROCESOS</span></h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Concepto Clave</th>
+                    <th>Aplicación Práctica en el Proyecto Educativo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Proceso Macro</strong></td>
+                    <td>"Detección, intervención y seguimiento de la ansiedad en el contexto escolar."</td>
+                </tr>
+                <tr>
+                    <td><strong>Subproceso</strong></td>
+                    <td>Taller específico de 8 sesiones estructurado con actividades concatenadas cronológicamente.</td>
+                </tr>
+                <tr>
+                    <td><strong>Procedimiento</strong></td>
+                    <td>Protocolo institucional por escrito entregado a docentes titulado: <em>“Cómo derivar oportunamente a un alumno con síntomas visibles de ansiedad.”</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Normalizar / Estandarizar</strong></td>
+                    <td>Aplicación obligatoria y estandarizada del tamizaje SCARED en toda la escuela cada 3 meses.</td>
+                </tr>
+                <tr>
+                    <td><strong>Costes de la No Calidad<br><span style="font-weight: normal; font-size: 8.5pt; color: #64748b;">(pág. 10)</span></strong></td>
+                    <td>Pérdida de la matrícula (alumnos), gastos institucionales en procesos de repitencia escolar, insatisfacción o desconfianza por parte del núcleo familiar, y sobrecarga por estrés docente.</td>
+                </tr>
+                <tr>
+                    <td><strong>Indicadores de Proceso</strong></td>
+                    <td>Porcentaje (%) de alumnos detectados de forma oportuna; Porcentaje (%) de derivaciones atendidas con éxito por psicología.</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="quote-box">
+            "Lo que no se mide no se puede controlar y lo que no se controla no se puede gestionar." <br>
+            <span style="font-weight: 600; font-size: 9pt; display: block; margin-top: 4px; text-align: right; color: #334155;">
+                — Aplicación: Sin el uso de la escala SCARED y la MIR, el psicólogo escolar carecería de bases científicas para saber si el taller funciona.
+            </span>
+        </div>
+    </section>
+
+    <!-- PASO 9 Y GUÍA DIDÁCTICA -->
+    <div class="footer-section">
+        <h3>Paso 9: Conclusiones y Reflexiones <span style="font-weight: normal; font-size: 9pt; color: #64748b;">(Modelo Orientado al Alumno)</span></h3>
+        <p style="margin: 0 0 15px 0; text-align: justify; font-size: 9.5pt; color: #334155;">
+            “La Metodología del Marco Lógico no es solo una herramienta de carácter administrativo o burocrático. Para el profesional de la psicología, permite traducir una problemática humana y social profundamente compleja (como lo son la ansiedad infantil y el abandono escolar) en un diseño de intervención claro, perfectamente medible y con amplio margen de mejora continua. Al vincularla directamente con la Gestión por Procesos, evitamos caer en los denominados costes de la no calidad: la pérdida innecesaria de tiempo, la deserción estudiantil y la frustración tanto familiar como institucional. La MIR se convierte, de este modo, en una herramienta aliada de la ética profesional: sabemos exactamente qué hacemos, por qué lo hacemos y disponemos de la metodología para comprobar científicamente si el plan está funcionando.”
+        </p>
+
+        <h3>📎 Orientaciones Metodológicas: ¿Cómo usar este modelo con los alumnos?</h3>
+        <ol style="margin: 0 0 12px 0; padding-left: 20px; font-size: 9.5pt;">
+            <li><strong>Presentación en el aula:</strong> Proyecte o comparta este documento como un caso de estudio real de aplicación metodológica en psicología social o educativa.</li>
+            <li><strong>Análisis grupal por equipos:</strong> Solicite a los estudiantes responder las siguientes preguntas clave basándose en el documento:
+                <ul style="margin: 3px 0 0 0; padding-left: 15px; list-style-type: circle; color: #475569;">
+                    <li>¿Cómo se conecta visualmente la raíz del problema con el fin de la intervención?</li>
+                    <li>¿Qué indicador evalúa la dimensión de eficacia? ¿Cuál evalúa la eficiencia operativa?</li>
+                    <li>¿Qué consecuencias prácticas sufriría el programa si se omitiera un procedimiento estandarizado?</li>
+                </ul>
+            </li>
+        </ol>
+        <div style="background-color: #ffffff; border: 1px dashed #cbd5e1; padding: 10px; border-radius: 4px; font-size: 9pt;">
+            <strong>Actividad Práctica Sugerida:</strong> Solicite de manera individual o por parejas la redacción técnica de un procedimiento formal paso a paso <em>(basado en GESTION_PROCESOS pág. 7)</em> enfocado en una actividad del modelo, por ejemplo: <strong>“Protocolo estructurado para la aplicación del tamizaje SCARED y registro formal de sus resultados institucionales.”</strong>
+        </div>
+    </div>
+
+</body>
+</html>
